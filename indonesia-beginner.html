@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>インドネシア語 はじめの一歩</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f5f3;
+      color: #1a1a18;
+      min-height: 100vh;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    .container { max-width: 780px; margin: 0 auto; }
+
+    /* ヘッダー */
+    .header { margin-bottom: 1.5rem; }
+    .header h1 { font-size: 22px; font-weight: 600; color: #1a1a18; margin-bottom: 4px; }
+    .header p { font-size: 14px; color: #6b6b68; }
+
+    /* 統計 */
+    .stats { display: flex; gap: 10px; margin-bottom: 1.5rem; }
+    .stat {
+      flex: 1; background: #fff; border: 0.5px solid #e0dfd8;
+      border-radius: 10px; padding: 0.85rem 1rem; text-align: center;
+    }
+    .stat-n { font-size: 24px; font-weight: 600; color: #1a1a18; }
+    .stat-l { font-size: 11px; color: #6b6b68; margin-top: 2px; }
+
+    /* 進捗バー */
+    .progress-wrap { margin-bottom: 1.5rem; }
+    .progress-label { font-size: 12px; color: #6b6b68; margin-bottom: 6px; }
+    .progress-bar {
+      height: 7px; background: #e0dfd8;
+      border-radius: 4px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; background: #185FA5;
+      border-radius: 4px; transition: width 0.4s ease;
+      width: 0%;
+    }
+
+    /* カテゴリボタン */
+    .cat-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+    .cat-btn {
+      padding: 7px 16px; border: 0.5px solid #ccc;
+      border-radius: 99px; background: #fff;
+      cursor: pointer; font-size: 13px; color: #6b6b68;
+      transition: all .15s;
+    }
+    .cat-btn.on {
+      background: #E6F1FB; color: #0C447C;
+      border-color: #85B7EB; font-weight: 500;
+    }
+    .cat-btn:hover:not(.on) { background: #f0efea; }
+
+    /* フレーズグリッド */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    /* フレーズカード */
+    .card {
+      background: #fff; border: 0.5px solid #e0dfd8;
+      border-radius: 12px; padding: 1.1rem 1.25rem;
+    }
+    .card-icon { font-size: 20px; margin-bottom: 10px; display: block; }
+    .card-indo { font-size: 18px; font-weight: 600; color: #1a1a18; margin-bottom: 5px; line-height: 1.4; }
+    .card-read {
+      font-size: 12px; color: #185FA5;
+      background: #E6F1FB; padding: 3px 10px;
+      border-radius: 99px; display: inline-block; margin-bottom: 8px;
+    }
+    .card-jp { font-size: 14px; color: #6b6b68; margin-bottom: 14px; }
+
+    /* ボタン */
+    .card-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .btn-play {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 15px;
+      background: #E6F1FB; color: #0C447C;
+      border: 0.5px solid #85B7EB;
+      border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500;
+      transition: opacity .15s;
+    }
+    .btn-play:hover { opacity: .85; }
+    .btn-play.playing { background: #EAF3DE; color: #27500A; border-color: #97C459; }
+    .btn-mic {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 15px; background: #fff; color: #444;
+      border: 0.5px solid #ccc;
+      border-radius: 8px; cursor: pointer; font-size: 13px;
+      transition: all .15s;
+    }
+    .btn-mic:hover { background: #f0efea; }
+    .btn-mic.rec {
+      background: #FCEBEB; color: #A32D2D;
+      border-color: #F09595;
+      animation: pulse 1s ease infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+
+    /* 判定バッジ */
+    .result {
+      font-size: 12px; margin-top: 8px;
+      padding: 4px 12px; border-radius: 99px;
+      display: inline-block; min-height: 24px;
+    }
+    .res-ok  { background: #EAF3DE; color: #27500A; }
+    .res-try { background: #FAEEDA; color: #633806; }
+
+    /* 非対応メッセージ */
+    .no-sp {
+      background: #FAEEDA; color: #633806;
+      border-radius: 10px; padding: 12px 16px;
+      font-size: 13px; margin-top: 1rem; display: none;
+    }
+
+    /* フッター */
+    footer { text-align: center; margin-top: 2.5rem; font-size: 12px; color: #aaa; }
+
+    @media (max-width: 500px) {
+      .stats { gap: 6px; }
+      .stat-n { font-size: 20px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>🇮🇩 インドネシア語 はじめの一歩</h1>
+    <p>Bahasa Indonesia — 聞いて・まねして・話してみよう！</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-n" id="sn-heard">0</div><div class="stat-l">聞いたフレーズ</div></div>
+    <div class="stat"><div class="stat-n" id="sn-tried">0</div><div class="stat-l">話してみた回数</div></div>
+    <div class="stat"><div class="stat-n" id="sn-ok">0</div><div class="stat-l">合格！</div></div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label" id="prog-label">フレーズを聞いてみましょう</div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+  </div>
+
+  <div class="cat-row" id="cat-row"></div>
+  <div class="grid" id="phrase-grid"></div>
+  <div class="no-sp" id="no-sp">
+    ⚠️ お使いのブラウザは音声認識に対応していません。Chrome または Edge をお試しください。
+  </div>
+
+  <footer>
+    Chrome / Edge 推奨 ｜ Web Speech API 使用（インターネット接続が必要な場合があります）
+  </footer>
+</div>
+
+<script>
+const DATA = {
+  "挨拶": { icon: "👋", phrases: [
+    { t: "Halo",                          r: "ハロ",                              j: "こんにちは" },
+    { t: "Selamat pagi",                  r: "スラマット パギ",                   j: "おはようございます" },
+    { t: "Selamat siang",                 r: "スラマット シアン",                  j: "こんにちは（昼）" },
+    { t: "Selamat malam",                 r: "スラマット マラム",                  j: "こんばんは" },
+    { t: "Apa kabar?",                    r: "アパ カバル？",                      j: "お元気ですか？" },
+    { t: "Kabar baik",                    r: "カバル バイック",                    j: "元気です" },
+    { t: "Sampai jumpa",                  r: "サンパイ ジュンパ",                  j: "さようなら" },
+    { t: "Terima kasih",                  r: "トゥリマ カシ",                      j: "ありがとうございます" },
+    { t: "Sama-sama",                     r: "サマ サマ",                          j: "どういたしまして" },
+    { t: "Maaf",                          r: "マアフ",                             j: "ごめんなさい" },
+  ]},
+  "自己紹介": { icon: "🙋", phrases: [
+    { t: "Nama saya ...",                 r: "ナマ サヤ …",                        j: "私の名前は〜です" },
+    { t: "Saya dari Jepang",              r: "サヤ ダリ ジュパン",                 j: "日本から来ました" },
+    { t: "Senang bertemu",                r: "スナン ベルトゥム",                  j: "お会いできて嬉しいです" },
+    { t: "Saya sedang belajar",           r: "サヤ スダン ブラジャル",              j: "勉強中です" },
+    { t: "Umur saya ... tahun",           r: "ウムル サヤ … タフン",               j: "〜歳です" },
+    { t: "Saya belum bisa",               r: "サヤ ブルム ビサ",                   j: "まだできません" },
+  ]},
+  "レストラン": { icon: "🍜", phrases: [
+    { t: "Satu meja",                     r: "サトゥ メジャ",                      j: "テーブルを一つ" },
+    { t: "Minta menunya",                 r: "ミンタ メニュニャ",                  j: "メニューをください" },
+    { t: "Saya mau ini",                  r: "サヤ マウ イニ",                     j: "これをください" },
+    { t: "Tidak pedas",                   r: "ティダック プダス",                  j: "辛くしないでください" },
+    { t: "Enak sekali",                   r: "エナック スカリ",                    j: "とても美味しい！" },
+    { t: "Minta bonnya",                  r: "ミンタ ボンニャ",                    j: "お会計をお願いします" },
+    { t: "Air putih",                     r: "アイル プティ",                      j: "お水" },
+    { t: "Satu lagi",                     r: "サトゥ ラギ",                        j: "もう一つください" },
+  ]},
+  "買い物": { icon: "🛍️", phrases: [
+    { t: "Berapa harganya",               r: "ブラパ ハルガニャ",                  j: "いくらですか？" },
+    { t: "Mahal sekali",                  r: "マハル スカリ",                      j: "とても高いです" },
+    { t: "Boleh kurang",                  r: "ボレ クラン",                        j: "値引きできますか？" },
+    { t: "Saya mau beli ini",             r: "サヤ マウ ブリ イニ",                j: "これを買います" },
+    { t: "Ada yang lebih murah",          r: "アダ ヤン ルビ ムラ",                j: "もっと安いものはありますか？" },
+    { t: "Tidak usah",                    r: "ティダック ウサ",                    j: "いりません" },
+  ]},
+  "困ったとき": { icon: "🆘", phrases: [
+    { t: "Tolong",                        r: "トロン",                             j: "助けてください！" },
+    { t: "Saya tidak mengerti",           r: "サヤ ティダック ムンゲルティ",        j: "わかりません" },
+    { t: "Pelan-pelan",                   r: "プラン プラン",                      j: "ゆっくり話してください" },
+    { t: "Di mana toilet",                r: "ディ マナ トイレット",                j: "トイレはどこですか？" },
+    { t: "Saya tersesat",                 r: "サヤ トゥルスサット",                j: "迷子になりました" },
+    { t: "Panggil dokter",                r: "パンギル ドクトゥル",                j: "お医者さんを呼んでください！" },
+  ]},
+};
+
+let heard = new Set();
+let tried = 0;
+let ok = 0;
+let activeCat = "挨拶";
+let activeRec = null;
+
+const total = Object.values(DATA).reduce((a, c) => a + c.phrases.length, 0);
+
+function updateStats() {
+  document.getElementById('sn-heard').textContent = heard.size;
+  document.getElementById('sn-tried').textContent = tried;
+  document.getElementById('sn-ok').textContent = ok;
+  const pct = Math.round(heard.size / total * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  const label = pct === 0   ? 'フレーズを聞いてみましょう'
+              : pct < 30    ? `${pct}% — いいスタート！`
+              : pct < 60    ? `${pct}% — いいペースです！`
+              : pct < 100   ? `${pct}% — もう少し！Bagus!`
+                            : '全フレーズ制覇！ Luar biasa! 🎉';
+  document.getElementById('prog-label').textContent = label;
+}
+
+function speak(text, btn) {
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.lang = 'id-ID';
+  utt.rate = 0.82;
+  if (btn) {
+    btn.classList.add('playing');
+    btn.textContent = '▶ 再生中...';
+    const reset = () => { btn.classList.remove('playing'); btn.textContent = '▶ 聞く'; };
+    utt.onend = reset;
+    utt.onerror = reset;
+  }
+  speechSynthesis.speak(utt);
+}
+
+function similarity(a, b) {
+  if (a === b) return 1;
+  const la = a.length, lb = b.length;
+  const dp = Array.from({ length: la + 1 }, (_, i) =>
+    Array.from({ length: lb + 1 }, (_, j) => i === 0 ? j : j === 0 ? i : 0)
+  );
+  for (let i = 1; i <= la; i++)
+    for (let j = 1; j <= lb; j++)
+      dp[i][j] = a[i-1] === b[j-1]
+        ? dp[i-1][j-1]
+        : 1 + Math.min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1]);
+  return 1 - dp[la][lb] / Math.max(la, lb);
+}
+
+function startMic(phrase, cardId) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { document.getElementById('no-sp').style.display = 'block'; return; }
+
+  if (activeRec) { activeRec.stop(); activeRec = null; }
+
+  const micBtn  = document.getElementById('mic-' + cardId);
+  const resultEl = document.getElementById('res-' + cardId);
+  const rec = new SR();
+  rec.lang = 'id-ID';
+  rec.interimResults = false;
+  rec.maxAlternatives = 5;
+  activeRec = rec;
+
+  micBtn.classList.add('rec');
+  micBtn.textContent = '● 聞いています...';
+  resultEl.textContent = '';
+  resultEl.className = 'result';
+
+  rec.onresult = e => {
+    const alts = Array.from(e.results[0]).map(a => a.transcript.toLowerCase().replace(/[?.!,。、]/g, '').trim());
+    const target = phrase.t.toLowerCase().replace(/[?.!,。、]/g, '').trim();
+    const matched = alts.some(a => a === target || similarity(a, target) > 0.68);
+    tried++;
+    if (matched) {
+      ok++;
+      resultEl.textContent = '合格！ Bagus sekali! 🎉';
+      resultEl.className = 'result res-ok';
+    } else {
+      resultEl.textContent = `もう一度！（聞こえた: "${alts[0]}"）`;
+      resultEl.className = 'result res-try';
+    }
+    updateStats();
+    micBtn.classList.remove('rec');
+    micBtn.textContent = '🎤 話す';
+    activeRec = null;
+  };
+  rec.onerror = () => {
+    micBtn.classList.remove('rec');
+    micBtn.textContent = '🎤 話す';
+    resultEl.textContent = 'エラーが発生しました。もう一度お試しください。';
+    resultEl.className = 'result res-try';
+    activeRec = null;
+  };
+  rec.onend = () => {
+    micBtn.classList.remove('rec');
+    micBtn.textContent = '🎤 話す';
+    activeRec = null;
+  };
+  rec.start();
+}
+
+function renderCats() {
+  const row = document.getElementById('cat-row');
+  row.innerHTML = '';
+  Object.entries(DATA).forEach(([name, d]) => {
+    const b = document.createElement('button');
+    b.className = 'cat-btn' + (name === activeCat ? ' on' : '');
+    b.textContent = d.icon + ' ' + name;
+    b.onclick = () => { activeCat = name; renderCats(); renderPhrases(); };
+    row.appendChild(b);
+  });
+}
+
+function renderPhrases() {
+  const grid = document.getElementById('phrase-grid');
+  grid.innerHTML = '';
+  const cat = DATA[activeCat];
+  cat.phrases.forEach((p, i) => {
+    const id = activeCat.replace(/\s/g,'_') + '_' + i;
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <span class="card-icon">${cat.icon}</span>
+      <div class="card-indo">${p.t}</div>
+      <span class="card-read">${p.r}</span>
+      <div class="card-jp">${p.j}</div>
+      <div class="card-actions">
+        <button class="btn-play" id="play-${id}">▶ 聞く</button>
+        <button class="btn-mic"  id="mic-${id}">🎤 話す</button>
+      </div>
+      <div id="res-${id}" class="result"></div>
+    `;
+    grid.appendChild(card);
+
+    document.getElementById('play-' + id).onclick = () => {
+      heard.add(id);
+      updateStats();
+      speak(p.t, document.getElementById('play-' + id));
+    };
+    document.getElementById('mic-' + id).onclick = () => startMic(p, id);
+  });
+}
+
+renderCats();
+renderPhrases();
+updateStats();
+</script>
+</body>
+</html>
